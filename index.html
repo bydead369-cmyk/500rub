@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Операция «500 рублей» | Официальная петиция</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Unbounded:wght@700;900&display=swap');
+
+        :root {
+            --bg: #0f0f13;
+            --card: #1c1c22;
+            --primary: #ffcc00; /* Золотой, намекающий на монеты */
+            --secondary: #ff5722;
+            --text: #ffffff;
+            --muted: #a0a0b0;
+            --border: #33333d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Unbounded', sans-serif; }
+
+        /* --- ШАПКА --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(15, 15, 19, 0.8);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-family: 'Unbounded', sans-serif; font-weight: 900; color: var(--primary); font-size: 1.2rem; }
+        nav a { color: var(--text); text-decoration: none; margin-left: 20px; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        nav a:hover { color: var(--primary); }
+
+        /* --- ОБЩИЕ СЕКЦИИ --- */
+        section {
+            min-height: 100vh;
+            padding: 100px 5% 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .title { font-size: 2.5rem; margin-bottom: 20px; line-height: 1.2; }
+        .title span { color: var(--primary); }
+        .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin-bottom: 40px; }
+
+        /* --- 1. HERO --- */
+        .hero { background: radial-gradient(circle at 50% 50%, rgba(255, 204, 0, 0.1), transparent 50%); }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .hero .money { color: var(--primary); font-size: 5rem; text-shadow: 0 0 30px rgba(255, 204, 0, 0.4); }
+
+        /* Кнопка */
+        .btn {
+            background: var(--primary);
+            color: #000;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+        }
+        .btn:active { transform: scale(0.98); }
+
+        /* --- КАРТОЧКИ --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .card {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            text-align: left;
+            transition: 0.3s;
+        }
+        .card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .card h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.3rem; }
+        .card p { color: var(--muted); font-size: 0.95rem; }
+        .card .icon { font-size: 2rem; margin-bottom: 15px; }
+
+        /* --- ТАЙМЛАЙН (Секция 5) --- */
+        .timeline { max-width: 800px; width: 100%; text-align: left; position: relative; }
+        .timeline::before {
+            content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: var(--border);
+        }
+        .timeline-item { position: relative; padding-left: 60px; margin-bottom: 30px; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: 14px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--primary); border: 2px solid var(--bg);
+        }
+        .timeline-item h4 { color: var(--text); margin-bottom: 5px; }
+        .timeline-item p { color: var(--muted); }
+
+        /* --- КАЛЬКУЛЯТОР (Секция 6) --- */
+        .calc-box {
+            background: var(--card);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            max-width: 500px;
+            width: 100%;
+        }
+        .calc-result { font-size: 2.5rem; color: var(--primary); font-weight: 900; margin: 20px 0; }
+        .calc-input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .calc-input:focus { outline: none; border-color: var(--primary); }
+
+        /* --- FAQ (Секция 9) --- */
+        .faq-item { background: var(--card); border-radius: 15px; margin-bottom: 15px; overflow: hidden; width: 100%; max-width: 700px; text-align: left; }
+        .faq-q { padding: 20px; cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; }
+        .faq-q span { color: var(--primary); }
+        .faq-a { max-height: 0; padding: 0 20px; color: var(--muted); transition: 0.3s; overflow: hidden; }
+        .faq-item.active .faq-a { max-height: 200px; padding: 0 20px 20px; }
+
+        /* --- 12. ФИНАЛ --- */
+        .final { background: linear-gradient(to top, #0f0f13, #1c1c22); }
+        .qr-placeholder {
+            width: 200px; height: 200px; background: #fff; border-radius: 20px; display: flex; justify-content: center; align-items: center; margin: 30px auto;
+        }
+        .qr-placeholder img { width: 180px; height: 180px; }
+
+        /* --- АНИМАЦИЯ ПОЯВЛЕНИЯ --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- МОБИЛЬНАЯ ВЕРСИЯ --- */
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .hero .money { font-size: 3rem; }
+            .title { font-size: 1.8rem; }
+            section { padding: 80px 5% 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Операция «500₽»</div>
+        <nav>
+            <a href="#intro">Введение</a>
+            <a href="#reasons">Причины</a>
+            <a href="#plan">План</a>
+            <a href="#calc">Калькулятор</a>
+            <a href="#final">Финал</a>
+        </nav>
+    </header>
+
+    <!-- 1. ГЛАВНАЯ -->
+    <section class="hero" id="intro">
+        <h1>Уважаемый Папа,</h1>
+        <div class="money">500 ₽</div>
+        <p class="subtitle">Это официальная петиция с 12 страницами аргументов, почему мне просто необходимы эти деньги. Пожалуйста, дочитай до конца.</p>
+        <a href="#reasons" class="btn">Начать аргументацию</a>
+    </section>
+
+    <!-- 2. ОФИЦИАЛЬНОЕ ЗАЯВЛЕНИЕ -->
+    <section class="reveal">
+        <h2 class="title">Официальное <span>заявление</span></h2>
+        <p class="subtitle">Я, нижеподписавшийся, торжественно заявляю, что 500 рублей — это не просто бумажка. Это инвестиция в мое будущее, настроение и гармонию в семье.</p>
+        <div class="grid">
+            <div class="card">
+                <div class="icon">📜</div>
+                <h3>Пункт 1</h3>
+                <p>Деньги пойдут исключительно на благие цели (обещаю).</p>
+            </div>
+            <div class="card">
+                <div class="icon">🤝</div>
+                <h3>Пункт 2</h3>
+                <p>Я обязуюсь быть идеальным ребенком как минимум 2 дня.</p>
+            </div>
+            <div class="card">
+                <div class="icon">📈</div>
+                <h3>Пункт 3</h3>
+                <p>Это повысит мою успеваемость (возможно, точно не знаю).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ПРИЧИНЫ (ПОЧЕМУ ИМЕННО 500) -->
+    <section id="reasons" class="reveal">
+        <h2 class="title">Почему именно <span>500</span>?</h2>
+        <p class="subtitle">Математически и экономически обоснованная сумма.</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Шаурма</h3>
+                <p>Средняя цена хорошей шаурмы — 300 рублей. Остается 200 на сок и проезд. Жизненно необходимо.</p>
+            </div>
+            <div class="card">
+                <h3>Игровая валюта</h3>
+                <p>В моей любимой игре 500 рублей конвертируются в такое количество монет, что хватит на целый сезон.</p>
+            </div>
+            <div class="card">
+                <h3>Инфляция</h3>
+                <p>Цены растут. Если вы дадите 500 сейчас, это сэкономит вам 1000 в будущем (логика железная).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ЭКОНОМИЧЕСКОЕ ОБОСНОВАНИЕ -->
+    <section class="reveal">
+        <h2 class="title">Экономическое <span>обоснование</span></h2>
+        <p class="subtitle">График зависимости моего настроения от наличия купюр в кармане.</p>
+        <div class="card" style="max-width: 800px; width: 100%; text-align: center;">
+            <p style="font-size: 1.5rem; margin-bottom: 20px;">📉 0 ₽ = Грусть</p>
+            <p style="font-size: 1.5rem; color: var(--primary);">📈 500 ₽ = Счастье, уважение и любовь к родителям</p>
+        </div>
+    </section>
+
+    <!-- 5. МОЙ ПЛАН ДЕЙСТВИЙ -->
+    <section id="plan" class="reveal">
+        <h2 class="title">Мой <span>бизнес-план</span></h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h4>Шаг 1: Получение средств</h4>
+                <p>Папа переводит 500 рублей на карту или выдает наличными.</p>
+            </div>
+            <div class="timeline-item">
+                <h4>Шаг 2: Распределение</h4>
+                <p>50% — еда, 30% — развлечения, 20% — откладываю на черный день (на всякий случай).</p>
+            </div>
+            <div class="timeline-item">
+                <h4>Шаг 3: Отчетность</h4>
+                <p>Предоставляю чек о покупках по первому требованию.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. КАЛЬКУЛЯТОР ПАПИНОЙ ЩЕДРОСТИ -->
+    <section id="calc" class="reveal">
+        <h2 class="title">Калькулятор <span>щедрости</span></h2>
+        <div class="calc-box">
+            <p>Введите сумму, которую вы готовы выделить:</p>
+            <input type="number" id="moneyInput" class="calc-input" value="500" min="0">
+            <div>Мой уровень радости:</div>
+            <div class="calc-result" id="moodResult">100%</div>
+            <p id="moodText" style="color: var(--muted);"></p>
+        </div>
+    </section>
+
+    <!-- 7. ЧТО Я ОБЕЩАЮ -->
+    <section class="reveal">
+        <h2 class="title">Мои <span>гарантии</span></h2>
+        <div class="grid">
+            <div class="card">
+                <h3>1. Уборка</h3>
+                <p>Обещаю убраться в комнате. (Сроки обсуждаются отдельно).</p>
+            </div>
+            <div class="card">
+                <h3>2. Посуда</h3>
+                <p>Помою посуду без напоминаний. Ну, хотя бы один раз.</p>
+            </div>
+            <div class="card">
+                <h3>3. Хорошее поведение</h3>
+                <p>Никаких споров по поводу уроков (на этой неделе).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. ОТЗЫВЫ (ШУТОЧНЫЕ) -->
+    <section class="reveal">
+        <h2 class="title">Отзывы <span>довольных</span> клиентов</h2>
+        <div class="grid">
+            <div class="card">
+                <p>«Дал сыну 500 рублей — и он перестал играть в шумные игры. Тишина и покой!»</p>
+                <p style="margin-top: 15px; color: var(--primary);">— Довольный Папа</p>
+            </div>
+            <div class="card">
+                <p>«Это лучшая инвестиция в моей жизни. Настроение поднялось до небес!»</p>
+                <p style="margin-top: 15px; color: var(--primary);">— Счастливый Сын</p>
+            </div>
+            <div class="card">
+                <p>«Я просто наблюдала со стороны. В доме стало больше улыбок»</p>
+                <p style="margin-top: 15px; color: var(--primary);">— Мама</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="reveal">
+        <h2 class="title">Частые <span>вопросы</span></h2>
+        <div class="faq-item">
+            <div class="faq-q">А если я не дам деньги? <span>+</span></div>
+            <div class="faq-a">Тогда я буду грустить. Очень. И тихо вздыхать. Это гораздо хуже, чем просто дать 500 рублей.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">На что именно пойдут деньги? <span>+</span></div>
+            <div class="faq-a">На жизненно важные нужды: вкусная еда и поддержка мотивации (игры).</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Это разовая акция? <span>+</span></div>
+            <div class="faq-a">Это пилотный проект. При успешном результате возможно долгосрочное сотрудничество.</div>
+        </div>
+    </section>
+
+    <!-- 10. ИСТОРИЧЕСКАЯ СПРАВКА -->
+    <section class="reveal">
+        <h2 class="title">Немного <span>истории</span></h2>
+        <p class="subtitle">С древних времен родители давали детям карманные деньги. Это было основой мира и процветания. Древние мудрецы говорили: «Лучше 500 рублей сегодня, чем пустые обещания завтра».</p>
+    </section>
+
+    <!-- 11. ПСИХОЛОГИЧЕСКИЙ АСПЕКТ -->
+    <section class="reveal">
+        <h2 class="title">Влияние на <span>психику</span></h2>
+        <p class="subtitle">Ученые доказали (я так думаю), что когда ребенку дают карманные деньги, он чувствует себя более ответственным и взрослым. А это прямой путь к успеху в будущем. Вы же хотите, чтобы я был успешным?</p>
+    </section>
+
+    <!-- 12. ФИНАЛ (КОНЕЦ) -->
+    <section class="final reveal" id="final">
+        <h2 class="title">Готовы поддержать <span>проект</span>?</h2>
+        <p class="subtitle">Если вы дочитали до сюда, значит, вы уже на 90% согласны. Осталось только перевести 500 рублей.</p>
+        
+        <div class="qr-placeholder">
+            <!-- Здесь можно вставить реальный QR-код для перевода -->
+            <p style="color: #000; font-weight: bold; text-align: center; padding: 20px;">[Тут может быть ваш QR-код или номер карты]</p>
+        </div>
+
+        <button class="btn" onclick="alert('Спасибо, Папа! Вы лучший! 😎')">Я согласен, держи 500 ₽</button>
+        <p style="margin-top: 30px; color: var(--muted); font-size: 0.8rem;">* Нажатие кнопки не гарантирует мгновенный перевод, но гарантирует мою искреннюю благодарность.</p>
+    </section>
+
+    <script>
+        // 1. Анимация появления секций при скролле
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+
+        // 2. FAQ аккордеон
+        document.querySelectorAll('.faq-q').forEach(q => {
+            q.addEventListener('click', () => {
+                const item = q.parentElement;
+                const icon = q.querySelector('span');
+                item.classList.toggle('active');
+                icon.textContent = item.classList.contains('active') ? '-' : '+';
+            });
+        });
+
+        // 3. Калькулятор щедрости
+        const moneyInput = document.getElementById('moneyInput');
+        const moodResult = document.getElementById('moodResult');
+        const moodText = document.getElementById('moodText');
+
+        moneyInput.addEventListener('input', () => {
+            let val = parseInt(moneyInput.value) || 0;
+            let mood = Math.min((val / 500) * 100, 100); // Максимум 100%
+            
+            moodResult.textContent = Math.round(mood) + '%';
+            
+            if (val === 0) {
+                moodResult.style.color = '#ff5722';
+                moodText.textContent = 'Мне очень грустно...';
+            } else if (val < 500) {
+                moodResult.style.color = '#ffcc00';
+                moodText.textContent = 'Ну... это лучше, чем ничего, но я ожидал большего.';
+            } else if (val === 500) {
+                moodResult.style.color = '#4caf50';
+                moodText.textContent = 'Идеально! Вы лучший папа на свете!';
+            } else {
+                moodResult.style.color = '#4caf50';
+                moodText.textContent = 'Вы просто легенда! Я в шоке и счастье!';
+            }
+        });
+    </script>
+</body>
+</html>
